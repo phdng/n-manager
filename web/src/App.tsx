@@ -218,13 +218,13 @@ function AddAccountModal({
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4 max-sm:px-0 max-sm:items-end"
       onClick={() => { if (!loading) onClose() }}
     >
-      <div className="w-full max-w-xl max-h-[92vh] overflow-auto bg-[#1a1a1a] border border-white/10 rounded-xl shadow-2xl p-6 max-sm:max-h-[96vh] max-sm:rounded-b-none max-sm:p-4" onClick={e => e.stopPropagation()}>
+      <div className="w-full max-w-xl max-h-[92vh] overflow-auto bg-white border border-black/10 rounded-xl shadow-2xl p-6 max-sm:max-h-[96vh] max-sm:rounded-b-none max-sm:p-4" onClick={e => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="text-[16px] font-semibold">{t('modal.add.title')}</h2>
             <div className="text-[11px] text-text-muted mt-0.5">{t('modal.add.subtitle')}</div>
           </div>
-          <button disabled={loading} onClick={onClose} className="text-text-muted hover:text-white bg-transparent border-none cursor-pointer text-lg px-1 disabled:opacity-30">×</button>
+          <button disabled={loading} onClick={onClose} className="text-text-muted hover:text-text-primary bg-transparent border-none cursor-pointer text-lg px-1 disabled:opacity-30">×</button>
         </div>
 
         <div className="text-[12px] text-text-secondary mb-4 space-y-1.5">
@@ -232,7 +232,7 @@ function AddAccountModal({
           <p className="text-text-muted">{t('modal.add.how_to')}</p>
         </div>
 
-        <div className="mb-4 rounded-lg border border-white/10 bg-white/[.025] p-3">
+        <div className="mb-4 rounded-lg border border-black/10 bg-black/[.025] p-3">
             <div className="text-[12px] font-medium text-text-primary">{t('modal.add.check_enabled')}</div>
             <div className="text-[11px] text-text-muted mt-1 mb-2.5">{t('modal.add.check_help')}</div>
             <div className="grid grid-cols-2 gap-2 max-sm:grid-cols-1">
@@ -272,7 +272,7 @@ function AddAccountModal({
             placeholder={t('modal.add.placeholder')}
             rows={7}
             disabled={loading}
-            className="w-full py-2.5 px-3 bg-transparent border border-white/10 rounded-lg text-[13px] text-text-primary outline-none focus:border-white/30 focus:ring-1 focus:ring-white/10 transition-all placeholder:text-white/25 resize-y font-mono disabled:opacity-60"
+            className="w-full py-2.5 px-3 bg-transparent border border-black/10 rounded-lg text-[13px] text-text-primary outline-none focus:border-black/30 focus:ring-1 focus:ring-black/10 transition-all placeholder:text-text-primary/25 resize-y font-mono disabled:opacity-60"
           />
           <div className="flex items-center justify-between gap-3 mt-1.5 text-[11px] text-text-muted">
             <span>{t('modal.add.valid_rows', { rows: parsedLines.length, count: uniqueTokenCount })}</span>
@@ -283,8 +283,8 @@ function AddAccountModal({
           )}
 
           {results.length > 0 && (
-            <div className="mt-3 border border-white/10 rounded-lg overflow-hidden">
-              <div className="flex items-center justify-between gap-3 px-3 py-2 bg-white/[.035] text-[11px]">
+            <div className="mt-3 border border-black/10 rounded-lg overflow-hidden">
+              <div className="flex items-center justify-between gap-3 px-3 py-2 bg-black/[.035] text-[11px]">
                 <span className="text-text-secondary">{t('modal.add.results')}</span>
                 <span className="tabular-nums">
                   <span className="text-ok">{t('modal.add.succeeded', { count: successCount })}</span>
@@ -293,7 +293,7 @@ function AddAccountModal({
                   {skippedCount > 0 && <span className="text-text-muted"> · {t('modal.add.skipped', { count: skippedCount })}</span>}
                 </span>
               </div>
-              <div className="max-h-48 overflow-auto divide-y divide-white/[.05]">
+              <div className="max-h-48 overflow-auto divide-y divide-black/[.05]">
                 {results.map(item => (
                   <div key={`${item.line}-${item.status}`} className="px-3 py-2 text-[11px]">
                     <div className="flex items-center gap-2">
@@ -313,7 +313,7 @@ function AddAccountModal({
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="flex-1 py-2.5 bg-transparent hover:bg-white/5 text-text-secondary rounded-lg text-[13px] font-medium cursor-pointer transition-colors border border-white/10"
+              className="flex-1 py-2.5 bg-transparent hover:bg-black/5 text-text-secondary rounded-lg text-[13px] font-medium cursor-pointer transition-colors border border-black/10"
             >
               {completed ? t('common.close') : t('common.cancel')}
             </button>
@@ -327,7 +327,7 @@ function AddAccountModal({
                   setProgress({ done: 0, total: 0 })
                   window.setTimeout(() => inputRef.current?.focus(), 0)
                 }}
-                className="flex-1 py-2.5 bg-white hover:bg-white/90 text-black rounded-lg text-[13px] font-semibold cursor-pointer transition-colors border-none"
+                className="flex-1 py-2.5 bg-[#111] hover:bg-[#333] text-white rounded-lg text-[13px] font-semibold cursor-pointer transition-colors border-none"
               >
                 {t('modal.add.continue')}
               </button>
@@ -335,7 +335,7 @@ function AddAccountModal({
               <button
                 type="submit"
                 disabled={loading || uniqueTokenCount === 0}
-                className="flex-1 py-2.5 bg-white hover:bg-white/90 text-black rounded-lg text-[13px] font-semibold cursor-pointer transition-colors border-none disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex-1 py-2.5 bg-[#111] hover:bg-[#333] text-white rounded-lg text-[13px] font-semibold cursor-pointer transition-colors border-none disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {loading
                   ? t('modal.add.importing', { done: progress.done, total: progress.total })
@@ -387,7 +387,7 @@ function LoginPage({ onSuccess }: { onSuccess: () => void }) {
     <div className="min-h-screen flex items-center justify-center">
       <div className="w-full max-w-sm">
         <div className="flex flex-col items-center mb-8">
-          <div className="w-12 h-12 bg-[#1a1a1a] border border-white/10 rounded-xl flex items-center justify-center text-xl font-extrabold text-white mb-4">N</div>
+          <div className="w-12 h-12 bg-white border border-black/10 rounded-xl flex items-center justify-center text-xl font-extrabold text-text-primary mb-4">N</div>
           <h1 className="text-xl font-semibold tracking-tight">notion-manager</h1>
           <p className="text-[13px] text-text-muted mt-1">{t('auth.prompt')}</p>
         </div>
@@ -400,7 +400,7 @@ function LoginPage({ onSuccess }: { onSuccess: () => void }) {
               onChange={e => setPassword(e.target.value)}
               placeholder={t('auth.placeholder')}
               autoComplete="current-password"
-              className="w-full py-2.5 px-4 bg-transparent border border-white/10 rounded-lg text-[14px] text-text-primary outline-none focus:border-white/30 focus:ring-1 focus:ring-white/10 transition-all placeholder:text-white/25"
+              className="w-full py-2.5 px-4 bg-transparent border border-black/10 rounded-lg text-[14px] text-text-primary outline-none focus:border-black/30 focus:ring-1 focus:ring-black/10 transition-all placeholder:text-text-primary/25"
             />
           </div>
           {error && (
@@ -409,7 +409,7 @@ function LoginPage({ onSuccess }: { onSuccess: () => void }) {
           <button
             type="submit"
             disabled={loading || !password.trim()}
-            className="w-full py-2.5 bg-white hover:bg-white/90 text-black rounded-lg text-[14px] font-semibold cursor-pointer transition-colors border-none disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full py-2.5 bg-[#111] hover:bg-[#333] text-white rounded-lg text-[14px] font-semibold cursor-pointer transition-colors border-none disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {loading ? t('auth.logging_in') : t('auth.login')}
           </button>
@@ -469,28 +469,28 @@ function Header({ query, onQuery, onLogout, authRequired, activePage, onPageChan
   return (
     <header className="sticky top-0 z-50 flex items-center gap-5 px-6 py-2.5 border-b border-border bg-bg-secondary/90 backdrop-blur-xl max-md:flex-wrap max-md:gap-2 max-md:px-3">
       <div className="flex items-center gap-2.5 min-w-0 max-md:flex-1">
-        <div className="w-7 h-7 bg-[#333] rounded-md flex items-center justify-center text-sm font-extrabold text-white">N</div>
+        <div className="w-7 h-7 bg-bg-secondary rounded-md flex items-center justify-center text-sm font-extrabold text-text-primary">N</div>
         <span className="text-[15px] font-semibold tracking-tight">
           notion-manager
           <span className="text-text-secondary font-normal text-[13px] ml-1.5 max-sm:hidden">dashboard</span>
         </span>
         <span
-          className="text-[10px] text-text-muted font-mono bg-white/[.04] border border-white/[.06] rounded px-1.5 py-0.5"
+          className="text-[10px] text-text-muted font-mono bg-black/[.04] border border-black/[.06] rounded px-1.5 py-0.5"
           title={t('header.version', { version })}
         >
           {displayVersion(version)}
         </span>
       </div>
-      <nav className="flex items-center rounded-lg bg-black/20 p-1 border border-white/[.05] max-md:order-2 max-md:w-full">
+      <nav className="flex items-center rounded-lg bg-black/20 p-1 border border-black/[.05] max-md:order-2 max-md:w-full">
         <button
           onClick={() => onPageChange('accounts')}
-          className={`px-3 py-1.5 rounded-md text-[12px] font-medium cursor-pointer border-none transition-colors max-md:flex-1 ${activePage === 'accounts' ? 'bg-white/10 text-white shadow-sm' : 'bg-transparent text-text-muted hover:text-text-primary'}`}
+          className={`px-3 py-1.5 rounded-md text-[12px] font-medium cursor-pointer border-none transition-colors max-md:flex-1 ${activePage === 'accounts' ? 'bg-black/10 text-text-primary shadow-sm' : 'bg-transparent text-text-muted hover:text-text-primary'}`}
         >
           {t('header.accounts')}
         </button>
         <button
           onClick={() => onPageChange('settings')}
-          className={`px-3 py-1.5 rounded-md text-[12px] font-medium cursor-pointer border-none transition-colors max-md:flex-1 ${activePage === 'settings' ? 'bg-white/10 text-white shadow-sm' : 'bg-transparent text-text-muted hover:text-text-primary'}`}
+          className={`px-3 py-1.5 rounded-md text-[12px] font-medium cursor-pointer border-none transition-colors max-md:flex-1 ${activePage === 'settings' ? 'bg-black/10 text-text-primary shadow-sm' : 'bg-transparent text-text-muted hover:text-text-primary'}`}
         >
           {t('header.settings')}
         </button>
@@ -505,7 +505,7 @@ function Header({ query, onQuery, onLogout, authRequired, activePage, onPageChan
             value={query}
             onChange={e => onQuery(e.target.value)}
             placeholder={t('header.search_placeholder')}
-            className="w-full py-1.5 pl-8 pr-10 bg-bg-input border border-border rounded-md text-[13px] text-text-primary outline-none focus:border-white/20 transition-colors placeholder:text-text-muted"
+            className="w-full py-1.5 pl-8 pr-10 bg-bg-input border border-border rounded-md text-[13px] text-text-primary outline-none focus:border-black/20 transition-colors placeholder:text-text-muted"
           />
           <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-text-muted bg-bg-card border border-border rounded px-1.5 py-0.5">/</kbd>
         </div>}
@@ -588,7 +588,7 @@ function OverviewBar({ label, usage, limit }: { label: string; usage: number; li
           {fmt(remaining)} <span className="text-text-muted font-normal">/ {fmt(limit)} {t('stats.remaining')}</span>
         </span>
       </div>
-      <div className="h-[2px] bg-white/[.06] rounded-full overflow-hidden">
+      <div className="h-[2px] bg-black/[.06] rounded-full overflow-hidden">
         <div className={`h-full rounded-full transition-all duration-500 ${fillClass}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -614,7 +614,7 @@ function TotalQuotaBar({ summary }: { summary?: AccountSummary | null }) {
         <span className="text-[11px] text-text-secondary uppercase tracking-wider flex items-center gap-1.5"><IconBarChart /> {t('stats.diagnostics')}</span>
         {totalPremiumLimit > 0 && (
           <span className="text-[12px] text-text-muted tabular-nums">
-            Premium balance <span className="text-[#7eb8ff] font-semibold">{fmt(totalPremiumBalance)}</span> · monthly limit {fmt(totalPremiumLimit)}
+            Premium balance <span className="text-notion-blue font-semibold">{fmt(totalPremiumBalance)}</span> · monthly limit {fmt(totalPremiumLimit)}
           </span>
         )}
       </div>
@@ -649,7 +649,7 @@ function QuotaBar({ label, labelClass, usage, limit, status }: { label: string; 
           {fmt(usage || 0)} <span className="text-text-muted font-normal">/</span> {fmt(limit || 0)}
         </span>
       </div>
-      <div className="h-[2px] bg-white/[.06] rounded-full overflow-hidden">
+      <div className="h-[2px] bg-black/[.06] rounded-full overflow-hidden">
         <div className={`h-full rounded-full transition-all duration-500 ${fillClass}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -659,10 +659,10 @@ function QuotaBar({ label, labelClass, usage, limit, status }: { label: string; 
 function Badge({ children, variant }: { children: React.ReactNode; variant: 'plan' | 'premium' | 'research' | 'warning' | 'model' | 'ok' }) {
   const cls: Record<string, string> = {
     plan: 'text-text-secondary',
-    premium: 'text-[#7eb8ff]',
+    premium: 'text-notion-blue',
     research: 'text-research',
     warning: 'text-red-400 bg-red-500/10 px-1.5 rounded',
-    model: 'text-text-secondary hover:text-white transition-colors cursor-pointer',
+    model: 'text-text-secondary hover:text-text-primary transition-colors cursor-pointer',
     ok: 'text-ok bg-ok/10 px-1.5 rounded',
   }
   return (
@@ -707,9 +707,9 @@ function AccountCard({
   // immediately sees the account is unhealthy. Click-through is blocked
   // because Notion's /ai SPA hangs indefinitely on these accounts (the
   // root-cause this fix is for).
-  const cardBg = account.permanent ? 'bg-bg-exhausted border-white/[0.03] opacity-55'
-    : manuallyDisabled || account.exhausted || noWorkspace || authInvalid || temporarilyUnavailable ? 'bg-bg-exhausted border-white/[0.03]'
-    : 'bg-bg-card hover:bg-bg-card-hover border-white/[0.03] hover:border-white/[0.07]'
+  const cardBg = account.permanent ? 'bg-bg-exhausted border-black/[0.03] opacity-55'
+    : manuallyDisabled || account.exhausted || noWorkspace || authInvalid || temporarilyUnavailable ? 'bg-bg-exhausted border-black/[0.03]'
+    : 'bg-bg-card hover:bg-bg-card-hover border-black/[0.03] hover:border-black/[0.07]'
 
   const handleClick = () => {
     if (manuallyDisabled) {
@@ -754,7 +754,7 @@ function AccountCard({
           title={t('account.select_action')}
         />
         <div
-          className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white shrink-0"
+          className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-text-primary shrink-0"
           style={{ background: avatarColor(account.name) }}
         >
           {avatarLetter(account.name)}
@@ -815,7 +815,7 @@ function AccountCard({
         {modelCount > 0 && (
           <button
             onClick={e => { e.stopPropagation(); setShowModels(!showModels) }}
-            className="cursor-pointer border-none bg-transparent p-0 text-[11px] text-text-secondary hover:text-white transition-colors"
+            className="cursor-pointer border-none bg-transparent p-0 text-[11px] text-text-secondary hover:text-text-primary transition-colors"
           >
             {modelCount} models {showModels ? '▴' : '▾'}
           </button>
@@ -831,7 +831,7 @@ function AccountCard({
           {userQuota.limit > 0 && <QuotaBar label="User raw" usage={userQuota.usage} limit={userQuota.limit} />}
         </>
       )}
-      {premium && <QuotaBar label="Premium monthlyAllocated raw" labelClass="text-[#7eb8ff]" usage={account.premium_usage} limit={account.premium_limit} />}
+      {premium && <QuotaBar label="Premium monthlyAllocated raw" labelClass="text-notion-blue" usage={account.premium_usage} limit={account.premium_limit} />}
       <div className="flex flex-wrap gap-3 mt-2 text-[10px] text-text-muted">
         <span>{t('account.basic_estimated', { count: fmt(account.remaining || 0) })}</span>
         {premium && <span>{t('account.premium_raw', { count: fmt(account.premium_balance || 0) })}</span>}
@@ -841,7 +841,7 @@ function AccountCard({
       {showModels && account.models && account.models.length > 0 && (
         <div className="flex flex-wrap gap-1 mt-1.5 mb-1">
           {account.models.map(m => (
-            <span key={m.id} className="text-[10px] px-1.5 py-0.5 bg-white/[.06] rounded text-text-secondary">
+            <span key={m.id} className="text-[10px] px-1.5 py-0.5 bg-black/[.06] rounded text-text-secondary">
               {m.name || m.id}
             </span>
           ))}
@@ -859,7 +859,7 @@ function AccountCard({
         ) : noWorkspace ? (
           <span className="text-[11px] text-err font-medium">{t('account.unavailable')}</span>
         ) : (
-          <span className="text-[11px] text-text-secondary hover:text-white font-medium transition-colors">{t('account.open_proxy')}</span>
+          <span className="text-[11px] text-text-secondary hover:text-text-primary font-medium transition-colors">{t('account.open_proxy')}</span>
         )}
       </div>
     </div>
@@ -923,7 +923,7 @@ function AccountBatchProgress({
             {job.failed > 0 && <span className="text-err">{t('batch.failed', { count: job.failed })}</span>}
             {isPersonal && <><span>{t('batch.configured', { count: job.configured })}</span><span>{t('batch.missing', { count: job.missing })}</span></>}
           </div>
-          <div className="mt-2 h-1.5 bg-white/[.07] rounded-full overflow-hidden">
+          <div className="mt-2 h-1.5 bg-black/[.07] rounded-full overflow-hidden">
             <div className="h-full bg-notion-blue rounded-full transition-all duration-300" style={{ width: `${pct}%` }} />
           </div>
           {activeSteps.length > 0 && (
@@ -1479,7 +1479,7 @@ export default function App() {
       <main className="max-w-[1280px] mx-auto px-6 py-6 max-sm:px-3 max-sm:py-4">
         {/* Summary */}
         {activePage === 'accounts' && summary && (
-          <div className="grid grid-cols-5 divide-x divide-white/[.05] mb-6 max-lg:grid-cols-3 max-md:grid-cols-2 max-md:divide-x-0 max-sm:mb-4">
+          <div className="grid grid-cols-5 divide-x divide-black/[.05] mb-6 max-lg:grid-cols-3 max-md:grid-cols-2 max-md:divide-x-0 max-sm:mb-4">
             <StatCard
               label={t('stats.total_accounts')} value={data!.total}
               sub={accountSummaryParts}
@@ -1526,10 +1526,10 @@ export default function App() {
           <div className="bg-notion-blue/10 border border-notion-blue/20 rounded-lg p-3 mb-5 flex items-center gap-3">
             <div className="w-4 h-4 border-2 border-notion-blue/30 border-t-notion-blue rounded-full animate-spin shrink-0" />
             <div className="flex-1 min-w-0">
-              <div className="text-[13px] font-medium text-[#5c9ce6]">
+              <div className="text-[13px] font-medium text-notion-blue">
                 {t('common.status_refreshing', { current: refreshStatus.done, total: refreshStatus.total })}
               </div>
-              <div className="h-1.5 bg-white/[.06] rounded-full overflow-hidden mt-1.5">
+              <div className="h-1.5 bg-black/[.06] rounded-full overflow-hidden mt-1.5">
                 <div
                   className="h-full bg-notion-blue rounded-full transition-all duration-500"
                   style={{ width: `${refreshStatus.total > 0 ? (refreshStatus.done / refreshStatus.total) * 100 : 0}%` }}
@@ -1543,7 +1543,7 @@ export default function App() {
         {activePage === 'accounts' && <div className="flex items-center gap-2.5 mb-5 flex-wrap max-sm:grid max-sm:grid-cols-2 max-sm:gap-2 max-sm:[&>button]:justify-center max-sm:[&>button]:px-2 max-sm:[&>button]:text-[12px]">
           <button
             onClick={openBestProxy}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-white hover:bg-white/90 text-[#111] rounded-md text-[13px] font-medium cursor-pointer transition-colors border-none"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#111] hover:bg-[#333] text-white rounded-md text-[13px] font-medium cursor-pointer transition-colors border-none"
           >
             <IconZap /> {t('actions.open_best_account')}
           </button>
@@ -1684,12 +1684,12 @@ export default function App() {
           const apiBase = `${window.location.origin}/v1`
           const maskedKey = apiKey ? apiKey.slice(0, 5) + '•'.repeat(Math.max(0, apiKey.length - 9)) + apiKey.slice(-4) : ''
           return (
-            <div className="mb-6 px-5 py-5 bg-[#171717] border border-white/5 rounded-lg shadow-inner max-sm:px-3 max-sm:py-4">
+            <div className="mb-6 px-5 py-5 bg-bg-secondary border border-black/5 rounded-lg shadow-inner max-sm:px-3 max-sm:py-4">
               <div className="mb-4">
                 <div className="text-[14px] text-text-primary font-semibold flex items-center gap-2"><IconSettings /> {t('api.feature_settings')}</div>
                 <div className="text-[11px] text-text-muted mt-1">{t('api.persist_help')}</div>
               </div>
-              <div className="mb-5 rounded-lg border border-white/[.07] bg-white/[.025] p-3.5">
+              <div className="mb-5 rounded-lg border border-black/[.07] bg-black/[.025] p-3.5">
                 <div className="flex items-center justify-between gap-3 mb-3 max-sm:items-start">
                   <div>
                     <div className="text-[13px] font-medium text-text-primary">{t('api.prompt_tools')}</div>
@@ -1749,7 +1749,7 @@ export default function App() {
                   <div className="flex items-center gap-1.5 max-sm:flex-wrap">
                     <span className="text-[11px] text-text-muted">API Key</span>
                     <code
-                      className={`text-[11px] bg-white/[.05] px-1.5 py-0.5 rounded cursor-pointer hover:bg-white/[.1] transition-colors font-mono max-sm:max-w-[220px] max-sm:truncate ${copiedField === 'key' ? 'text-ok' : 'text-text-primary'}`}
+                      className={`text-[11px] bg-black/[.05] px-1.5 py-0.5 rounded cursor-pointer hover:bg-black/[.1] transition-colors font-mono max-sm:max-w-[220px] max-sm:truncate ${copiedField === 'key' ? 'text-ok' : 'text-text-primary'}`}
                       onClick={() => copyToClipboard(apiKey, 'key')}
                       title={t('api.click_to_copy')}
                     >
@@ -1774,7 +1774,7 @@ export default function App() {
                   <div className="flex items-center gap-1.5 max-sm:flex-wrap">
                     <span className="text-[11px] text-text-muted">Base URL</span>
                     <code
-                      className={`text-[11px] bg-white/[.05] px-1.5 py-0.5 rounded cursor-pointer hover:bg-white/[.1] transition-colors font-mono break-all ${copiedField === 'base' ? 'text-ok' : 'text-text-primary'}`}
+                      className={`text-[11px] bg-black/[.05] px-1.5 py-0.5 rounded cursor-pointer hover:bg-black/[.1] transition-colors font-mono break-all ${copiedField === 'base' ? 'text-ok' : 'text-text-primary'}`}
                       onClick={() => copyToClipboard(apiBase, 'base')}
                       title={t('api.click_to_copy')}
                     >
@@ -1802,7 +1802,7 @@ export default function App() {
                       }}
                       placeholder={t('api.direct_connection_tip')}
                       disabled={proxySaving}
-                      className={`text-[11px] bg-white/[.05] px-1.5 py-0.5 rounded font-mono outline-none border w-[160px] focus:w-[280px] transition-[width,border-color] duration-150 max-sm:w-full max-sm:focus:w-full ${proxyError ? 'border-err text-err' : 'border-transparent focus:border-white/20 text-text-primary'} placeholder:text-text-muted/60`}
+                      className={`text-[11px] bg-black/[.05] px-1.5 py-0.5 rounded font-mono outline-none border w-[160px] focus:w-[280px] transition-[width,border-color] duration-150 max-sm:w-full max-sm:focus:w-full ${proxyError ? 'border-err text-err' : 'border-transparent focus:border-black/20 text-text-primary'} placeholder:text-text-muted/60`}
                       title={proxyError || (settings.notion_proxy ? t('api.current_proxy', { proxy: settings.notion_proxy }) : t('api.current_direct'))}
                     />
                   </div>
@@ -1811,18 +1811,18 @@ export default function App() {
                   <label className="flex items-center gap-2 cursor-pointer select-none">
                     <button
                       onClick={() => toggleSetting('enable_web_search')}
-                      className={`relative w-7 h-4 rounded-full transition-colors duration-200 cursor-pointer border-none ${settings.enable_web_search ? 'bg-[#4dab9a]' : 'bg-white/10 border border-white/5'}`}
+                      className={`relative w-7 h-4 rounded-full transition-colors duration-200 cursor-pointer border-none ${settings.enable_web_search ? 'bg-[#4dab9a]' : 'bg-black/10 border border-black/5'}`}
                     >
-                      <span className={`absolute top-[2px] left-[2px] w-3 h-3 rounded-full transition-all duration-200 ${settings.enable_web_search ? 'bg-white shadow-sm translate-x-[12px]' : 'bg-white/40'}`} />
+                      <span className={`absolute top-[2px] left-[2px] w-3 h-3 rounded-full transition-all duration-200 ${settings.enable_web_search ? 'bg-white shadow-sm translate-x-[12px]' : 'bg-black/40'}`} />
                     </button>
-                    <span className="text-[12px] text-white font-medium">{t('api.web_search')}</span>
+                    <span className="text-[12px] text-text-primary font-medium">{t('api.web_search')}</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer select-none">
                     <button
                       onClick={() => toggleSetting('enable_workspace_search')}
-                      className={`relative w-7 h-4 rounded-full transition-colors duration-200 cursor-pointer border-none ${settings.enable_workspace_search ? 'bg-[#4dab9a]' : 'bg-white/10 border border-white/5'}`}
+                      className={`relative w-7 h-4 rounded-full transition-colors duration-200 cursor-pointer border-none ${settings.enable_workspace_search ? 'bg-[#4dab9a]' : 'bg-black/10 border border-black/5'}`}
                     >
-                      <span className={`absolute top-[2px] left-[2px] w-3 h-3 rounded-full transition-all duration-200 ${settings.enable_workspace_search ? 'bg-white shadow-sm translate-x-[12px]' : 'bg-white/40'}`} />
+                      <span className={`absolute top-[2px] left-[2px] w-3 h-3 rounded-full transition-all duration-200 ${settings.enable_workspace_search ? 'bg-white shadow-sm translate-x-[12px]' : 'bg-black/40'}`} />
                     </button>
                     <span className="text-[12px] text-text-primary">{t('api.workspace_search')}</span>
                   </label>
@@ -1832,18 +1832,18 @@ export default function App() {
                   >
                     <button
                       onClick={() => toggleSetting('ask_mode_default')}
-                      className={`relative w-7 h-4 rounded-full transition-colors duration-200 cursor-pointer border-none ${settings.ask_mode_default ? 'bg-[#4dab9a]' : 'bg-white/10 border border-white/5'}`}
+                      className={`relative w-7 h-4 rounded-full transition-colors duration-200 cursor-pointer border-none ${settings.ask_mode_default ? 'bg-[#4dab9a]' : 'bg-black/10 border border-black/5'}`}
                     >
-                      <span className={`absolute top-[2px] left-[2px] w-3 h-3 rounded-full transition-all duration-200 ${settings.ask_mode_default ? 'bg-white shadow-sm translate-x-[12px]' : 'bg-white/40'}`} />
+                      <span className={`absolute top-[2px] left-[2px] w-3 h-3 rounded-full transition-all duration-200 ${settings.ask_mode_default ? 'bg-white shadow-sm translate-x-[12px]' : 'bg-black/40'}`} />
                     </button>
                     <span className="text-[12px] text-text-primary">{t('api.ask_mode')}</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer select-none">
                     <button
                       onClick={() => toggleSetting('debug_logging')}
-                      className={`relative w-7 h-4 rounded-full transition-colors duration-200 cursor-pointer border-none ${settings.debug_logging ? 'bg-[#4dab9a]' : 'bg-white/10 border border-white/5'}`}
+                      className={`relative w-7 h-4 rounded-full transition-colors duration-200 cursor-pointer border-none ${settings.debug_logging ? 'bg-[#4dab9a]' : 'bg-black/10 border border-black/5'}`}
                     >
-                      <span className={`absolute top-[2px] left-[2px] w-3 h-3 rounded-full transition-all duration-200 ${settings.debug_logging ? 'bg-white shadow-sm translate-x-[12px]' : 'bg-white/40'}`} />
+                      <span className={`absolute top-[2px] left-[2px] w-3 h-3 rounded-full transition-all duration-200 ${settings.debug_logging ? 'bg-white shadow-sm translate-x-[12px]' : 'bg-black/40'}`} />
                     </button>
                     <span className="text-[12px] text-text-primary">{t('api.debug_log')}</span>
                   </label>
@@ -1932,7 +1932,7 @@ export default function App() {
             <button
               onClick={() => setSelectedEmails(new Set())}
               disabled={selectedEmails.size === 0 || batchBusy}
-              className="px-3 py-1.5 bg-transparent hover:bg-white/[.05] text-text-muted hover:text-text-primary rounded-md text-[12px] cursor-pointer border border-transparent disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-3 py-1.5 bg-transparent hover:bg-black/[.05] text-text-muted hover:text-text-primary rounded-md text-[12px] cursor-pointer border border-transparent disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {t('common.clear_selection')}
             </button>
